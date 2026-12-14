@@ -1237,6 +1237,11 @@ const [launcherVisible, setLauncherVisible] = useState(false);
             <a href="https://www.instagram.com/zoroliq/" target="_blank" rel="noopener noreferrer" aria-label="Zoroliq on Instagram">Instagram ↗</a>
           </div>
           <p>© {new Date().getFullYear()} ZOROLIQ · Calgary, Alberta · Serving clients worldwide</p>
+          <p className="footer-contact">
+            ZOROLIQ is owned and operated by Emma Sargsyan (sole proprietor), 6803 43 Avenue NE, Calgary, AB T1Y 5N9 ·{' '}
+            <a href="mailto:support@zoroliq.com">support@zoroliq.com</a> · <a href="tel:+14034013919">(403) 401-3919</a> ·{' '}
+            <a href="https://app.zoroliq.com/privacy">Privacy</a> · <a href="https://app.zoroliq.com/terms">Terms</a>
+          </p>
         </div>
       </footer>
 
