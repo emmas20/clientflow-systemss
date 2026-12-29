@@ -7,6 +7,7 @@ import '@fontsource-variable/outfit'
 import '@fontsource/jetbrains-mono/latin-600.css'
 import './site.css'
 
+function start() {
 const WEBHOOK_URL = 'https://esargsyan.app.n8n.cloud/webhook/clientflow-lead';
 // shared: fills the calendar pieces used by both demos
 (()=>{const mg=document.querySelector('#mg');if(mg)mg.innerHTML=['Su','Mo','Tu','We','Th','Fr','Sa'].map(d=>`<small>${d}</small>`).join('')+'<i></i>'.repeat(5)+Array.from({length:30},(_,i)=>i+1).map(d=>{const w=(d+4)%7;return `<span class="${w===0||d<4?'x':'op'}${d===7?' dd':''}">${d}${d===7?'<em>7</em>':''}</span>`}).join('')})();
@@ -17,9 +18,11 @@ function drawWeek(root,phone){const wk=root.querySelector('.wk'),ln=wk.querySele
  wk.querySelectorAll('.it').forEach(e=>e.remove());
  return WK.map((x,i)=>({x,i})).filter(o=>o.x[0]<d).map(({x,i})=>{const e=document.createElement('div');e.className='it';e.dataset.i=i;e.style.cssText=`left:${L+x[0]*cw+3}px;top:${H+x[1]*rh+2}px;width:${cw-7}px;height:${x[2]*rh-5}px`;e.innerHTML=`<div class="ap"><b>${x[4]}</b><span>${x[5]}</span></div><div class="dm">${x[3]}</div>`;wk.append(e);return e})}
 
-function weekStory(){let wk;const D=$('.dash'),H=$$('.swap>div'),nav=n=>$$('.nv').forEach(e=>e.classList.toggle('on',e.dataset.n===n)),cut=(v,f)=>f+Math.round(v).toLocaleString('en-CA');
+// Centre with percentages. Left to itself GSAP freezes the CSS centring in pixels, which is wrong once the size changes.
+const centre=(s,x=-50,y=-50)=>$$(s).forEach(e=>{e.style.translate='none';gsap.set(e,{xPercent:x,yPercent:y})});
+function weekStory(){centre('.dlg');let wk;const D=$('.dash'),H=$$('.swap>div'),nav=n=>$$('.nv').forEach(e=>e.classList.toggle('on',e.dataset.n===n)),cut=(v,f)=>f+Math.round(v).toLocaleString('en-CA');
 $('.bs').innerHTML=[42,55,48,63,58,74,69,88].map(h=>`<i style="height:${h}%"></i>`).join('');
-function week(){if(wk){wk.scrollTrigger.kill();wk.revert()}const its=drawWeek(D,small()),W=$('.wk').clientWidth,h=$('.wk').clientHeight;
+function week(){if(wk){wk.scrollTrigger.kill();wk.revert()}const its=drawWeek(D,small());centre('.wk .dm');const W=$('.wk').clientWidth,h=$('.wk').clientHeight;
  gsap.set(H,{opacity:0,y:40});gsap.set(H[0],{opacity:1,y:0});gsap.set('#prep,#paut',{opacity:0,y:30});
  wk=gsap.timeline({defaults:{ease:'power2.inOut'},scrollTrigger:{trigger:'#week',start:'top 55%',end:'bottom bottom',scrub:calm?true:.8},onUpdate(){const t=this.time();nav(t>=17?'rep':t>=13.2?'aut':t>=9.8?'wait':'cal')}});
  const title=(i,t)=>wk.to(H[i-1],{opacity:0,y:-40,duration:.4},t).to(H[i],{opacity:1,y:0,duration:.5},t+.35);
@@ -40,7 +43,9 @@ function week(){if(wk){wk.scrollTrigger.kill();wk.revert()}const its=drawWeek(D,
  title(4,13);wk.to('#pcal',{opacity:0,duration:.4},13).to('#paut',{opacity:1,y:0,duration:.5},13.3).fromTo('.am u i',{scale:0},{scale:1,stagger:.35,duration:.35,ease:'back.out(2.5)'},14);
  title(5,16.7);wk.to('#paut',{opacity:0,duration:.4},16.7).to('#prep',{opacity:1,y:0,duration:.5},17).fromTo('.bs i',{scaleY:0},{scaleY:1,stagger:.09,duration:.7},17.4);
  $$('[data-c]').forEach(e=>{const o={v:0};wk.to(o,{v:+e.dataset.c,duration:1.3,onUpdate:()=>e.textContent=cut(o.v,e.dataset.f||'')+(e.dataset.s||'')},17.3)});wk.to({}, {duration:1.4})}
-week();let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;week();ScrollTrigger.refresh()}});
+let size='',timer;const box=$('.wk'),fit=()=>{const now=box.clientWidth+'x'+box.clientHeight;if(now===size||!box.clientHeight)return;const first=!size;size=now;week();if(!first)ScrollTrigger.refresh()};
+// Redraw whenever the calendar itself changes size, not only when the window gets wider.
+fit();const watch=new ResizeObserver(()=>{clearTimeout(timer);timer=setTimeout(fit,120)});watch.observe(box);
 $$('.tabs button').forEach((b,i)=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.fg').forEach((g,k)=>g.hidden=k!==i);gsap.fromTo($$('.fg')[i].children,{y:46,opacity:0,rotate:1.5},{y:0,opacity:1,rotate:0,stagger:.05,duration:.6,ease:'power3.out'});ScrollTrigger.refresh()});
 gsap.from('.fg:not([hidden]) article',{y:80,opacity:0,stagger:.07,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.fg',start:'top 85%'}});
 }
@@ -134,7 +139,7 @@ $('#cats').innerHTML=['Best for you','Everything',...new Set(MENU.map(m=>m[2]))]
 $('#q').oninput=()=>{menu();ScrollTrigger.refresh()};$('#promo').oninput=()=>plan();
 opts('#base',BASE,'base');opts('#bk',BK.map(([a,b])=>[a,b||'You can add it any time.']),'bk');opts('#how',[[HOW[0],'Everything together, quoted as a package.'],[HOW[1],'One automation first, then grow.']],'how');
 $$('[data-b]').forEach(b=>b.onclick=()=>{const [n,L]=BUN[b.dataset.b];P2.pkg=n;P2.picks=new Set(L);P2.base=3;press($('#base'),3);P2.bk=BP[b.dataset.b][1];press($('#bk'),P2.bk);menu();plan(1);__go('#plan')});$('#addb').onclick=()=>{P2.bk=1;press($('#bk'),1);plan(1);__go('#plan')};
-industry(0);weekStory();
+centre('.nd');industry(0);weekStory();
 $$('.cr').forEach(r=>{const st={trigger:r,start:'top 82%'};gsap.from($$('i',r),{scaleX:0,stagger:.2,duration:1.1,ease:'power3.out',scrollTrigger:st});const e=$('[data-k]',r),o={v:0};gsap.to(o,{v:+e.dataset.k,duration:1.4,ease:'power2.out',onUpdate:()=>e.textContent='$'+Math.round(o.v).toLocaleString('en-CA'),scrollTrigger:st})});
 $$('.rise').forEach(e=>gsap.from(e,{y:60,opacity:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:e,start:'top 88%'}}));
 ScrollTrigger.create({trigger:'#booking',start:'top 40px',end:'bottom 40px',toggleClass:{targets:'.top',className:'lt'}});
@@ -154,3 +159,8 @@ f.addEventListener('submit',async e=>{e.preventDefault();const b=$('button',f);b
 
 // phone menu closes after a tap on a link or anywhere else
 {const m=$('.mm');document.addEventListener('click',e=>{if(m.open&&(e.target.closest('.mm a')||!e.target.closest('.mm')))m.open=false});addEventListener('keydown',e=>{if(e.key==='Escape')m.open=false})}
+}
+
+// Safari can run this before the stylesheet has applied, and everything would be measured at the wrong size.
+const begin = () => getComputedStyle(document.querySelector('.wk')).position === 'absolute' ? start() : setTimeout(begin, 30)
+begin()
