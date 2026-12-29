@@ -559,7 +559,7 @@ const [launcherVisible, setLauncherVisible] = useState(false);
 
   /* ---- nav scroll-spy ---- */
   useEffect(() => {
-    const ids = ["services", "automations", "process", "booking-software", "pricing", "faq"];
+    const ids = ["services", "automations", "process", "booking-software", "pricing", "faq", "about"];
     const sections = ids.map((id) => document.getElementById(id)).filter(Boolean);
     if (!sections.length) return;
     const observer = new IntersectionObserver(
@@ -837,6 +837,7 @@ const [launcherVisible, setLauncherVisible] = useState(false);
             <a href="#booking-software" className={activeNav === "booking-software" ? "active" : ""} onClick={() => setMobileOpen(false)}>Booking app</a>
             <a href="#pricing" className={activeNav === "pricing" ? "active" : ""} onClick={() => setMobileOpen(false)}>Pricing</a>
             <a href="#faq" className={activeNav === "faq" ? "active" : ""} onClick={() => setMobileOpen(false)}>FAQ</a>
+            <a href="#about" className={activeNav === "about" ? "active" : ""} onClick={() => setMobileOpen(false)}>About</a>
             <a className="nav-cta" href="#contact" onClick={() => setMobileOpen(false)}>Get a custom plan</a>
           </nav>
         </div>
@@ -1191,6 +1192,21 @@ const [launcherVisible, setLauncherVisible] = useState(false);
           </div>
         </section>
 
+        <section id="about" className="section wrap about-section">
+          <Reveal className="about-card">
+            <img src="/emma-sargsyan.jpg" alt="Emma Sargsyan, founder of ZOROLIQ" width="800" height="1000" decoding="async" />
+            <div className="about-copy">
+              <p className="section-kicker">MEET THE FOUNDER</p>
+              <h2>Hi, I’m Emma Sargsyan.</h2>
+              <p>I’m the founder of ZOROLIQ, and it started with other people’s websites. My first clients were local businesses: a beauty bar, a lash studio, a nail artist. I soon noticed the website was never the whole problem. Behind it were DMs, deposits, paper forms and reminders, all handled by hand around a full day of clients.</p>
+              <p>I wanted to fix that part too. Object-oriented programming and web development were the classes that got me hooked on building things, and I study data science and finance, so I care about how a business really runs, right down to the numbers.</p>
+              <p>So I did my research. I looked at how small businesses take inquiries, where leads get lost and which jobs are still done by hand for no good reason. That became ZOROLIQ: websites, automations and a full booking app, all designed and built by me in Calgary.</p>
+              <p>I believe good software should give you your time back, not become one more thing to manage. I love this work, and when you reach out, you’re talking to the person who will build it, in English, French, Armenian or Russian.</p>
+              <a className="text-link" href="#contact">Tell me about your business <span>→</span></a>
+            </div>
+          </Reveal>
+        </section>
+
         <section id="contact" className="wrap">
           <Reveal className="contact-section">
             <div className="contact-copy">
@@ -1233,6 +1249,7 @@ const [launcherVisible, setLauncherVisible] = useState(false);
             <a href="#booking-software">Booking app</a>
             <a href="#pricing">Pricing</a>
             <a href="#faq">FAQ</a>
+            <a href="#about">About</a>
             <a href="#contact">Contact</a>
             <a href="https://www.instagram.com/zoroliq/" target="_blank" rel="noopener noreferrer" aria-label="Zoroliq on Instagram">Instagram ↗</a>
           </div>
