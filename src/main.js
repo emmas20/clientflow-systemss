@@ -2,6 +2,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import '@fontsource-variable/dm-sans'
 import '@fontsource-variable/manrope'
+import '@fontsource-variable/bodoni-moda/opsz.css'
 import '@fontsource-variable/outfit'
 import '@fontsource/jetbrains-mono/latin-600.css'
 import './site.css'
@@ -72,14 +73,19 @@ const mm={x:.5,y:.5};addEventListener('pointermove',e=>gsap.to(mm,{x:e.clientX/i
 gsap.ticker.add(T=>{const key=silk.o<.01?'off':calm?silk.o+'|'+c.width:'';if(key&&key===last)return;if(!key&&T-drawn<.03)return;drawn=T;last=key;c.style.visibility=key==='off'?'hidden':'visible';if(key==='off')return;gl.uniform2f(r,c.width,c.height);gl.uniform1f(t,calm?8:T+8);gl.uniform1f(o,silk.o);gl.uniform2f(m,mm.x,mm.y);gl.drawArrays(gl.TRIANGLES,0,3)})})();
 gsap.to(silk,{o:0,ease:'none',scrollTrigger:{trigger:'#build',start:'top bottom',end:'top 10%',scrub:true}});
 gsap.fromTo(silk,{o:0},{o:1.15,ease:'none',immediateRender:false,scrollTrigger:{trigger:'#end',start:'top 95%',end:'top 20%',scrub:true}});
-// the website that builds itself   [x,y,w,h, mobile x,y,w,h, real]
-const B=[[5,5,22,7,6,4,34,6,'<b style="font:400 2.9em Georgia,serif">Juniper Salon</b>'],[71,5,24,7,64,4,30,6,'<span style="margin-left:auto;background:#3a2620;color:#fff;border-radius:9em;padding:.7em 1.4em;font-size:1.7em;font-weight:600">Book now</span>'],[5,20,44,30,6,14,88,21,'<div class="t">Hair that feels like you.</div>'],[5,54,34,8,6,37,72,7,'<span style="font-size:2em;line-height:1.45">Colour, cuts and extensions, by appointment.</span>'],[54,18,41,48,6,47,88,26,'<div style="position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 68% 26%,#ffe9d6 0 13%,transparent 13.4%),radial-gradient(120% 90% at 20% 110%,#8c4a36 0 45%,transparent 45.4%),radial-gradient(100% 90% at 95% 120%,#c57f62 0 50%,transparent 50.4%),#e9b79c"></div>'],...['Colour','Cut','Extensions'].map((n,i)=>[5+i*30.6,72,28.8,20,6+i*30,78,28,16,`<div style="position:absolute;inset:0;border-radius:inherit;background:#fff;padding:1.7em"><b style="font:400 2.6em Georgia,serif">${n}</b><span style="display:block;font-size:1.6em;margin-top:.5em;color:#8a6a5e">See times</span></div>`])];
+// the website that builds itself   [x,y,w,h, mobile x,y,w,h, real]   order is paint order
+const B=[
+[0,0,60,100,0,0,100,62,`<img class="sh bob" src="/home/juniper-cut.webp" alt="">`],
+[60,0,40,54,0,62,50,38,`<img class="sh" src="/home/juniper-colour.webp" alt="" style="object-position:60% 40%">`],
+[60,54,40,46,50,62,50,38,'<div class="menu"><span>Colour</span><span>Cut</span><span>Extensions</span><b>Book a chair</b></div>'],
+[3.5,4,55,20,5,3.5,92,16,'<div class="mast">Juniper</div>'],
+[3.5,86,18,10,5,51,30,9,'<span class="by">Hair studio<br>by appointment</span>']];
 const pg=$('.pg'),bl=B.map(b=>{const e=document.createElement('div');e.className='bl';e.innerHTML=`<div class="wire"></div><div class="real">${b[8]}</div>`;pg.append(e);return e}),place=()=>bl.forEach((e,i)=>{const o=small()?4:0,b=B[i];Object.assign(e.style,{left:b[o]+'%',top:b[o+1]+'%',width:b[o+2]+'%',height:b[o+3]+'%'})});place();
 gsap.set('.br',{yPercent:-50,xPercent:()=>small()?-50:0});const C=$$('.cap');gsap.set(C,{yPercent:()=>small()?0:-50});
 const b=gsap.timeline({defaults:{ease:'power2.inOut'},scrollTrigger:{trigger:'#build',start:'top 40%',end:'bottom bottom',scrub:sm,invalidateOnRefresh:true}});
 b.fromTo('.br',{rotateX:50,rotateY:()=>small()?0:-24,rotateZ:()=>small()?0:7,scale:.75,y:()=>innerHeight*.5,opacity:0},{rotateX:8,rotateY:()=>small()?0:-20,rotateZ:()=>small()?0:3,scale:.95,y:0,opacity:1,duration:2},0).to('.br',{rotateX:0,rotateY:()=>small()?0:-7,rotateZ:0,scale:1,duration:5},2);
 [1,3.1,5.4].forEach((t,i)=>{b.fromTo(C[i],{opacity:0,y:60},{opacity:1,y:0,duration:.6,ease:'power2.out'},t);if(i<2)b.to(C[i],{opacity:0,y:-60,duration:.4,ease:'power2.in'},[2.7,5][i])});
-bl.forEach((e,i)=>{b.fromTo(e,{x:(i%2?1:-1)*(160+i*25),y:-220-i*22,rotate:(i%2?1:-1)*16,opacity:0},{x:0,y:0,rotate:0,opacity:1,duration:1.1,ease:'power3.out'},2.9+i*.17).to($('.wire',e),{opacity:0,duration:.35},5.7+i*.1).to($('.real',e),{opacity:1,duration:.5},5.6+i*.1)});
+bl.forEach((e,i)=>{b.fromTo(e,{x:(i%2?1:-1)*(160+i*25),y:-220-i*22,rotate:(i%2?1:-1)*16,opacity:0},{x:0,y:0,rotate:0,opacity:1,duration:1.1,ease:'power3.out'},2.9+i*.34).to($('.wire',e),{opacity:0,duration:.35},5.7+i*.18).to($('.real',e),{opacity:1,duration:.5},5.6+i*.18)});
 b.to('.wash',{clipPath:'circle(130% at 78% 40%)',duration:1.5,ease:'power2.in'},5).to({}, {duration:1});
 // one inquiry, start to finish
 const nd=$$('.nd'),P=[[[12,26],[33,74],[54,26],[74,74],[89,26]],[[31,8],[69,29],[31,50],[69,71],[31,92]]];let sg;
